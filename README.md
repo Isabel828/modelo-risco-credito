@@ -1,32 +1,30 @@
-# 💳 Modelo de Risco de Crédito
+## Modelo de Risco de Crédito
 
-Projeto de **ciência de dados aplicada a crédito**: a partir de dados de clientes, o modelo estima a
-**probabilidade de inadimplência** e gera um **score de 0 a 1000**. Compara **Regressão Logística, Árvore de Decisão
-e Random Forest** com as métricas usadas no mercado (**AUC, KS e Gini**) e inclui um **simulador em Streamlit**.
+Projeto de ciência de dados aplicada a crédito. O modelo estima a probabilidade de inadimplência de um cliente e
+gera um score de 0 a 1000. Foram comparados Regressão Logística, Árvore de Decisão e Random Forest com as métricas
+usadas no mercado (AUC, KS e Gini). O projeto inclui um simulador de score em Streamlit.
 
-> ⚠️ Os dados são **simulados** (gerados por `src/gerar_dados.py`), com relações que imitam padrões reais de crédito.
-> Nenhum dado de pessoa real é usado. O mesmo código pode ser aplicado a bases públicas, como a *German Credit* (UCI).
+**Sobre os dados:** a base é simulada (`src/gerar_dados.py`), com relações que reproduzem padrões típicos de crédito.
+Nenhum dado pessoal real é utilizado. O mesmo pipeline pode ser aplicado a bases públicas, como a *German Credit* (UCI).
 
----
+### Objetivo
 
-## 🎯 Objetivo
+Responder à pergunta central de uma área de crédito: qual a probabilidade de um cliente não pagar? E converter
+essa estimativa em um score que ordene os clientes do menor para o maior risco.
 
-Responder à pergunta central de qualquer área de crédito: **"qual a chance de este cliente não pagar?"**,
-e transformar essa resposta em um **score** que ordene os clientes do menor para o maior risco.
+### Metodologia
 
-## 🔎 Etapas do projeto
-
-| Etapa | O que eu fiz | Arquivo |
+| Etapa | Descrição | Arquivo |
 |---|---|---|
-| 1. Dados | Gerei uma base de 5.000 clientes com renda, emprego, uso do cartão, atrasos e consultas | `gerar_dados.py` |
-| 2. Features | Criei a **parcela mensal** e o **comprometimento da renda** (parcela ÷ renda) | `features.py` |
-| 3. Modelagem | Treinei 3 modelos com pré-processamento em *pipeline* (padronização + *one-hot encoding*) | `treinar.py` |
-| 4. Validação | Usei **validação cruzada estratificada (5 folds)** e um **conjunto de teste separado (25%)** | `treinar.py` |
-| 5. Métricas | Calculei **AUC, KS e Gini** | `metricas.py` |
-| 6. Score | Converti a probabilidade em score (0–1000) e analisei a inadimplência por faixa | `treinar.py` |
-| 7. Aplicação | Criei um simulador web para calcular o score de um cliente | `app.py` |
+| Dados | Base com 5.000 clientes: renda, emprego, uso do cartão, atrasos e consultas | `gerar_dados.py` |
+| Variáveis | Criação de parcela mensal e comprometimento da renda (parcela ÷ renda) | `features.py` |
+| Modelagem | Três modelos em pipeline, com padronização e *one-hot encoding* | `treinar.py` |
+| Validação | Validação cruzada estratificada (5 folds) e conjunto de teste separado (25%) | `treinar.py` |
+| Métricas | AUC, KS e Gini | `metricas.py` |
+| Score | Conversão da probabilidade em score (0–1000) e análise por faixa | `treinar.py` |
+| Aplicação | Simulador web do score | `app.py` |
 
-## 📊 Resultados
+### Resultados
 
 | Modelo | AUC (validação cruzada) | AUC (teste) | KS (teste) | Gini (teste) |
 |---|---|---|---|---|
@@ -34,48 +32,48 @@ e transformar essa resposta em um **score** que ordene os clientes do menor para
 | Random Forest | 0,712 | 0,720 | 0,350 | 0,440 |
 | Árvore de Decisão | 0,674 | 0,691 | 0,321 | 0,383 |
 
-**A Regressão Logística teve o melhor desempenho** e também é a mais fácil de explicar, o que é importante em crédito,
-porque a decisão precisa ser justificável para o cliente e para a regulação. Por isso, ela foi o modelo escolhido.
+A Regressão Logística apresentou o melhor desempenho e é também a mais interpretável, característica relevante
+em crédito, em que as decisões precisam ser justificáveis. Por isso, foi o modelo selecionado.
 
-![Curva ROC](imagens/curva_roc.png)
+<img src="imagens/curva_roc.png" alt="Curva ROC" width="520">
 
-### O score ordena bem o risco
+#### Ordenação do risco
 
-Dividindo os clientes de teste em 5 faixas de score, a inadimplência cai de forma consistente da pior para a melhor faixa:
+Com os clientes de teste divididos em cinco faixas de score, a inadimplência diminui de forma consistente:
 
 | Faixa | Inadimplência |
 |---|---|
-| E (mais risco) | 45,8% |
+| E (maior risco) | 45,8% |
 | D | 20,5% |
 | C | 14,3% |
 | B | 9,9% |
-| A (menos risco) | 6,9% |
+| A (menor risco) | 6,9% |
 
-A faixa E tem **mais de 6 vezes** a inadimplência da faixa A.
+A faixa E apresenta inadimplência mais de seis vezes maior que a faixa A.
 
-![Faixas de score](imagens/faixas_score.png)
+<img src="imagens/faixas_score.png" alt="Inadimplência por faixa de score" width="520">
 
-### O que mais pesa no risco
+#### Variáveis mais relevantes
 
-![Coeficientes](imagens/coeficientes_logistica.png)
+<img src="imagens/coeficientes_logistica.png" alt="Coeficientes da regressão logística" width="520">
 
-- **Aumentam o risco:** comprometimento alto da renda, atrasos recentes, emprego informal e uso alto do limite do cartão.
-- **Reduzem o risco:** mais tempo de emprego, ser servidor ou CLT, ter imóvel e mais idade.
-- O efeito da renda aparece principalmente pelo **comprometimento da renda**, que já combina renda e parcela.
+- Aumentam o risco: comprometimento elevado da renda, atrasos recentes, vínculo informal e uso alto do limite do cartão.
+- Reduzem o risco: maior tempo de emprego, vínculo de servidor ou CLT, posse de imóvel e maior idade.
+- O efeito da renda é capturado principalmente pelo comprometimento da renda, que combina renda e parcela.
 
-## 🛠️ Tecnologias
+### Tecnologias
 
 Python · pandas · NumPy · scikit-learn · Matplotlib · Streamlit · joblib · pytest
 
-## ▶️ Como rodar
+### Execução
 
 ```bash
 pip install -r requirements.txt
 cd src
-python gerar_dados.py      # cria dados/clientes_simulados.csv
-python treinar.py          # treina, compara os modelos e gera os gráficos
+python gerar_dados.py      # gera dados/clientes_simulados.csv
+python treinar.py          # treina e compara os modelos e gera os gráficos
 cd ..
-streamlit run src/app.py   # abre o simulador de score
+streamlit run src/app.py   # simulador de score
 ```
 
 Testes:
@@ -84,30 +82,30 @@ Testes:
 python -m pytest tests
 ```
 
-## 📁 Estrutura
+### Estrutura
 
 ```
 modelo-risco-credito/
 ├── src/
-│   ├── gerar_dados.py   # base simulada de clientes
+│   ├── gerar_dados.py   # base simulada
 │   ├── features.py      # criação de variáveis
 │   ├── metricas.py      # KS e Gini
-│   ├── treinar.py       # treino, validação, gráficos e salvamento do modelo
+│   ├── treinar.py       # treino, validação, gráficos e persistência do modelo
 │   └── app.py           # simulador de score (Streamlit)
-├── dados/               # base gerada
-├── imagens/             # gráficos dos resultados
-├── modelos/             # modelo treinado e métricas
+├── dados/
+├── imagens/
+├── modelos/
 └── tests/
 ```
 
-## 🚀 Próximos passos
+### Evoluções previstas
 
-- Aplicar o mesmo processo à base pública **German Credit (UCI)**
-- Testar **XGBoost / LightGBM** e explicar as previsões com **SHAP**
-- Analisar **safras** (inadimplência por mês de concessão) e a estabilidade do modelo ao longo do tempo
-- Calibrar as probabilidades e definir uma **política de corte** (aprovar, revisar ou negar)
+- Aplicação do pipeline à base pública German Credit (UCI)
+- Testes com XGBoost/LightGBM e interpretação com SHAP
+- Análise de safras e estabilidade do modelo ao longo do tempo
+- Calibração das probabilidades e definição de política de corte (aprovar, revisar ou negar)
 
-## 👩‍💻 Autora
+### Autora
 
-**Isabel Conceição Sousa**: Engenharia da Computação (UFMA) · Especialização em Ciência de Dados e IA
+Isabel Conceição Sousa · Engenharia da Computação (UFMA) · Especialização em Ciência de Dados e IA
 [LinkedIn](https://www.linkedin.com/in/isabel-sousa-49b588197) · [GitHub](https://github.com/Isabel828)

@@ -10,8 +10,8 @@ from features import CATEGORICAS, NUMERICAS, criar_features
 RAIZ = Path(__file__).resolve().parents[1]
 modelo = joblib.load(RAIZ / "modelos" / "modelo_logistico.joblib")
 
-st.set_page_config(page_title="Simulador de Score de Crédito", page_icon="💳")
-st.title("💳 Simulador de Score de Crédito")
+st.set_page_config(page_title="Simulador de Score de Crédito", page_icon=":bar_chart:")
+st.title("Simulador de Score de Crédito")
 st.caption("Modelo de regressão logística treinado com dados simulados. Projeto de estudo.")
 
 c1, c2 = st.columns(2)
