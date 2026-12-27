@@ -262,6 +262,8 @@ python -m pytest tests
 
 Resultado da última execução: **3 testes, 3 aprovados, 0 falhas**.
 
+Os testes rodam automaticamente no GitHub Actions a cada envio de código.
+
 | Teste | O que verifica |
 |---|---|
 | `test_dados_gerados` | Tamanho da base, alvo binário e taxa de inadimplência entre 5% e 40% |
